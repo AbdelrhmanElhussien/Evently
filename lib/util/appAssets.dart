@@ -1,0 +1,29 @@
+class appAsstes {
+  static const String eventlyLogo = 'assets/images/EventlyLogo.png';
+  static const String BrandLogo = 'assets/images/brandLogo.png';
+  static const String Screen_one = 'assets/images/FirstScreen_one.png';
+  static const String onBoardingOne = 'assets/images/onBordingScreenOne.png';
+  static const String OnBoradingTwo = 'assets/images/OnBoardingScreenTwo.png';
+  static const String OnBoradingThree = 'assets/images/onBoradingThree.png';
+  static const String ForgettPasswordScreen = 'assets/images/forgetPasswordimg.png';
+  static const String routeImg = 'assets/images/routeImg.png';
+  static const String googleAuth = 'assets/images/GoogleAuth.png';
+  static const String forgetImg = 'assets/images/forgetPasswordimg.png';
+  static const String eventlyAppBarlogo = 'assets/images/eventlyAppbarLogo.png';
+  static const String birthdayImg = 'assets/images/Birthday.png';
+  static const String book_Club = 'assets/images/Book Club.png';
+  static const String exhibition = 'assets/images/Exhibition.png';
+  static const String meeting = 'assets/images/Meeting.png';
+  static const String birthdayImgDarkMode = 'assets/images/Birthday_darkMode.png';
+  static const String book_ClubDarkMode = 'assets/images/Book_Club_darkMode.png';
+  static const String exhibitionDarkMode = 'assets/images/Exhibition_darkMode.png';
+  static const String meetingDarkMode = 'assets/images/Meeting_darkMode.png';
+  static const String SportDrakMode = 'assets/images/Sport_darkMode.png';
+  static const String Sport = 'assets/images/Sport.png';
+  static const String onBordingOne = 'assets/images/onBordingScreenOne.png';
+  static const String onBordingTwo = 'assets/images/onBordingScreenTwo.png';
+  static const String onBordingThree = 'assets/images/onBordingScreenThree.png';
+  static const String onBordingOneDarkMode = 'assets/images/onBordingIndarkMode.png';
+  static const String onBordingTwoDarkMode = 'assets/images/onBordingTwoinDarkMode.png';
+  static const String onBordingThreeDarkMode = 'assets/images/onBordingThreeinDarkMode.png';
+}
