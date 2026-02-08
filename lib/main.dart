@@ -8,6 +8,7 @@ import 'package:evently_app/home_screen/addEvent/addEvent.dart';
 import 'package:evently_app/home_screen/home_screen.dart';
 import 'package:evently_app/l10n/app_localizations.dart';
 import 'package:evently_app/provider/EventListProvider.dart';
+import 'package:evently_app/provider/UserProvider.dart';
 import 'package:evently_app/provider/app_theme_provider.dart';
 import 'package:evently_app/provider/language_provider.dart';
 import 'package:evently_app/util/AppTheme.dart';
@@ -20,12 +21,13 @@ void main()async {
   await Firebase.initializeApp(
     options: DefaultFirebaseOptions.currentPlatform,
   );
-  await FirebaseFirestore.instance.disableNetwork(); /// todo: access data offline
+  // await FirebaseFirestore.instance.disableNetwork(); /// todo: access data offline
   runApp(MultiProvider(
     providers: [
       ChangeNotifierProvider(create: (context) => AppLanguageProvider(),),
       ChangeNotifierProvider(create: (context) => appThemeProvider(),),
       ChangeNotifierProvider(create: (context) => Eventlistprovider(),),
+      ChangeNotifierProvider(create: (context) => Userprovider(),),
     ],
       child: const MyApp()));
 }
@@ -36,6 +38,7 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     var languageOpjProviderClass = Provider.of<AppLanguageProvider>(context);
     var themeOpjProviderClass = Provider.of<appThemeProvider>(context);
+    var userProvider = Provider.of<Userprovider>(context);
     return
       MaterialApp(
         debugShowCheckedModeBanner: false,
