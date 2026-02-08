@@ -1,10 +1,17 @@
+
 import 'package:evently_app/home_screen/taps/profile_tap/widget/coustomTxtItem.dart';
 import 'package:evently_app/home_screen/taps/profile_tap/widget/customeBotton.dart';
 import 'package:evently_app/l10n/app_localizations.dart';
+import 'package:evently_app/model/myUser.dart';
+import 'package:evently_app/provider/EventListProvider.dart';
+import 'package:evently_app/provider/UserProvider.dart';
 import 'package:evently_app/provider/app_theme_provider.dart';
 import 'package:evently_app/util/appAssets.dart';
 import 'package:evently_app/util/appColor.dart';
 import 'package:evently_app/util/appStyle.dart';
+import 'package:evently_app/util/dialoge_utils.dart';
+import 'package:evently_app/util/firebase_utils.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -17,13 +24,21 @@ class registerScreen extends StatefulWidget {
 }
 
 class _registerScreenState extends State<registerScreen> {
-  TextEditingController emilaController = TextEditingController();
+  TextEditingController emilaController = TextEditingController(
+    text: "abdo1@gmail.com",
+  );
 
-  TextEditingController passwordController = TextEditingController();
+  TextEditingController passwordController = TextEditingController(
+    text: "12345678",
+  );
 
-  TextEditingController rePasswordController = TextEditingController();
+  TextEditingController rePasswordController = TextEditingController(
+    text: "12345678",
+  );
 
-  TextEditingController nameController = TextEditingController();
+  TextEditingController nameController = TextEditingController(
+    text: 'Abdelrhman',
+  );
 
   var _formKey = GlobalKey<FormState>();
   bool isScure = false;
@@ -53,7 +68,8 @@ class _registerScreenState extends State<registerScreen> {
                 AppLocalizations.of(context)!.create_account,
                 style: Theme.of(context).textTheme.labelLarge,
               ),
-              Coustomtxtitem(///name
+              Coustomtxtitem(
+                ///name
                 hintStyle: appstyle.regular14Gray,
                 lableStyle: appstyle.regular14Gray,
                 prefixIcon: Icon(
@@ -76,9 +92,10 @@ class _registerScreenState extends State<registerScreen> {
                   }
                   return null;
                 },
-                  keyboardType : TextInputType.text
+                keyboardType: TextInputType.text,
               ),
-              Coustomtxtitem(/// email
+              Coustomtxtitem(
+                /// email
                 hintStyle: appstyle.regular14Gray,
                 lableStyle: appstyle.regular14Gray,
                 prefixIcon: Icon(
@@ -107,34 +124,32 @@ class _registerScreenState extends State<registerScreen> {
                   }
                   return null;
                 },
-                  keyboardType : TextInputType.text
-
+                keyboardType: TextInputType.text,
               ),
               Coustomtxtitem(
                 obScureText: obScureText,
-                keyboardType : TextInputType.text,
+                keyboardType: TextInputType.text,
                 hintStyle: appstyle.regular14Gray,
                 lableStyle: appstyle.regular14Gray,
                 prefixIcon: Icon(
                   Icons.lock,
                   color: appcolorDrakeMode.DisableColorDrakeMode,
                 ),
-                SuffixIcon:
-                IconButton(onPressed: (){
-                  isScure = !isScure;
-                  obScureText = !obScureText;
-                  setState(() {
-
-                  });
-                }, icon:isScure != true
-                    ?  Icon(
-                  Icons.remove_red_eye,
-                  color: appcolorDrakeMode.DisableColorDrakeMode,
-                )
-                    :  Icon(
-                  Icons.remove_red_eye_outlined,
-                  color: appcolorDrakeMode.DisableColorDrakeMode,
-                )
+                SuffixIcon: IconButton(
+                  onPressed: () {
+                    isScure = !isScure;
+                    obScureText = !obScureText;
+                    setState(() {});
+                  },
+                  icon: isScure != true
+                      ? Icon(
+                          Icons.remove_red_eye,
+                          color: appcolorDrakeMode.DisableColorDrakeMode,
+                        )
+                      : Icon(
+                          Icons.remove_red_eye_outlined,
+                          color: appcolorDrakeMode.DisableColorDrakeMode,
+                        ),
                 ),
                 hintText: AppLocalizations.of(context)!.enter_your_password,
                 labelText: AppLocalizations.of(context)!.enter_your_password,
@@ -153,31 +168,31 @@ class _registerScreenState extends State<registerScreen> {
 
                   return null;
                 },
-
               ),
-              Coustomtxtitem(///Re_password
+              Coustomtxtitem(
+                ///Re_password
                 hintStyle: appstyle.regular14Gray,
                 lableStyle: appstyle.regular14Gray,
                 prefixIcon: Icon(
                   Icons.lock,
                   color: appcolorDrakeMode.DisableColorDrakeMode,
                 ),
-                SuffixIcon:  IconButton(onPressed: (){
-                  isScure = !isScure;
-                  obScureText = !obScureText;
+                SuffixIcon: IconButton(
+                  onPressed: () {
+                    isScure = !isScure;
+                    obScureText = !obScureText;
 
-                  setState(() {
-
-                  });
-                }, icon:isScure != true
-                    ?  Icon(
-                  Icons.remove_red_eye,
-                  color: appcolorDrakeMode.DisableColorDrakeMode,
-                )
-                    :  Icon(
-                  Icons.remove_red_eye_outlined,
-                  color: appcolorDrakeMode.DisableColorDrakeMode,
-                )
+                    setState(() {});
+                  },
+                  icon: isScure != true
+                      ? Icon(
+                          Icons.remove_red_eye,
+                          color: appcolorDrakeMode.DisableColorDrakeMode,
+                        )
+                      : Icon(
+                          Icons.remove_red_eye_outlined,
+                          color: appcolorDrakeMode.DisableColorDrakeMode,
+                        ),
                 ),
                 hintText: AppLocalizations.of(context)!.confirm_your_password,
                 labelText: AppLocalizations.of(context)!.confirm_your_password,
@@ -200,8 +215,7 @@ class _registerScreenState extends State<registerScreen> {
                   return null;
                 },
                 obScureText: obScureText,
-                  keyboardType : TextInputType.text
-
+                keyboardType: TextInputType.text,
               ),
               SizedBox(height: size.height * 0.03),
               Customebotton(
@@ -275,12 +289,55 @@ class _registerScreenState extends State<registerScreen> {
         ),
       ),
     );
-
   }
 
-  void register(){
-     if(_formKey.currentState?.validate()== true){
-          /// todo : register
-   }
+  void register() async {
+    if (_formKey.currentState?.validate() == true) {
+      /// todo : register
+      ///todo : add User auth
+     DialogeUtils.showLoading(context: context, text: 'Loading...');
+      try {
+        final credential = await FirebaseAuth.instance
+            .createUserWithEmailAndPassword(
+              ///todo : create
+              email: emilaController.text,
+              password: passwordController.text,
+            );
+
+        ///todo: hide loading
+       DialogeUtils.hideLoading(context: context);
+       ///todo : add User FirebaseFireStore
+       myUser user = myUser(id: credential.user?.uid??'', name: nameController.text, email: emilaController.text);
+      await FirebaseUtils.addUserToFireStore(user);
+        ///todo : add User provider
+       var userProvider = Provider.of<Userprovider>(context,listen: false);
+       userProvider.ubdateUser(user);
+        var eventListPovider = Provider.of<Eventlistprovider>(context,listen: false);
+        eventListPovider.changeSelectedIndex(0, userProvider.currentUser!.id);
+        ///todo: show massage
+        DialogeUtils.showMasseg(
+          context: context,
+          masseage: 'Regstier Successefully',
+          title: 'Login Success',
+          posActionName: 'Yes',
+
+        );
+      } on FirebaseAuthException catch (e) {
+        if (e.code == 'weak-password') {
+          ///todo: hide loading
+          DialogeUtils.hideLoading(context: context);
+
+          ///todo: show massage
+          DialogeUtils.showMasseg(
+            context: context,
+            masseage: 'The password provided is too weak.',
+            posActionName: 'yes',
+              title: 'Error'
+          );
+        }
+      } catch (e) {
+       DialogeUtils.showMasseg(context: context, masseage: e.toString());
+      }
+    }
   }
 }

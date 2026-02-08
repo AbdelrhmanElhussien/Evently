@@ -1,5 +1,6 @@
 import 'package:evently_app/model/eventModel.dart';
 import 'package:evently_app/provider/EventListProvider.dart';
+import 'package:evently_app/provider/UserProvider.dart';
 import 'package:evently_app/provider/app_theme_provider.dart';
 import 'package:evently_app/util/appColor.dart';
 import 'package:flutter/material.dart';
@@ -16,6 +17,7 @@ class eventitem extends StatelessWidget{
   Widget build(BuildContext context) {
     var themeProvider = Provider.of<appThemeProvider>(context);
     var eventPovider = Provider.of<Eventlistprovider>(context);
+    var userprovider = Provider.of<Userprovider>(context);
     var size = MediaQuery.of(context).size;
     return Container(
       padding: EdgeInsets.symmetric(
@@ -79,7 +81,7 @@ class eventitem extends StatelessWidget{
                   onPressed: () {
                     ///todo : favourite
                     // isActive = !isActive;
-                    eventPovider.UpdateIsFav(event);
+                    eventPovider.UpdateIsFav(event,userprovider.currentUser!.id);
                   },
                   icon: Icon(
                     event.isfav  ? Icons.favorite : Icons.favorite_border_outlined,

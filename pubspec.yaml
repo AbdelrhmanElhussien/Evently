@@ -45,6 +45,12 @@ dependencies:
   smooth_page_indicator: ^1.2.0+3
   cloud_firestore: ^6.1.2
   fluttertoast: ^9.0.0
+  firebase_auth: ^6.1.4
+  google_sign_in: ^6.1.5
+  shared_preferences: ^2.5.4
+  firebase_ui_auth: ^3.0.1
+  firebase_ui_oauth_google: ^2.0.1
+
 
 dev_dependencies:
   flutter_test:

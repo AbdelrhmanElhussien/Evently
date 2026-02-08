@@ -5,6 +5,7 @@ import 'package:evently_app/home_screen/taps/profile_tap/widget/customeBotton.da
 import 'package:evently_app/l10n/app_localizations.dart';
 import 'package:evently_app/model/eventModel.dart';
 import 'package:evently_app/provider/EventListProvider.dart';
+import 'package:evently_app/provider/UserProvider.dart';
 import 'package:evently_app/provider/app_theme_provider.dart';
 import 'package:evently_app/util/appAssets.dart';
 import 'package:evently_app/util/appColor.dart';
@@ -61,11 +62,13 @@ class _addEventState extends State<addEvent> {
 
   String formatTime = '';
   late Eventlistprovider eventListProvider ;
+  late Userprovider userProvider ;
   @override
   Widget build(BuildContext context) {
     var size = MediaQuery.of(context).size;
     var themeProvider = Provider.of<appThemeProvider>(context);
-     eventListProvider = Provider.of<Eventlistprovider>(context);
+    eventListProvider = Provider.of<Eventlistprovider>(context);
+    userProvider = Provider.of<Userprovider>(context);
     enevntNamesList=[
       AppLocalizations.of(context)!.birthDay,
       AppLocalizations.of(context)!.sport,
@@ -304,15 +307,24 @@ class _addEventState extends State<addEvent> {
           eventDate: selectedDate! ,
           eventTime: formatTime
       );
-      FirebaseUtils.addeventToFireStore(event).timeout(Duration(seconds: 1),
-        onTimeout: () => toastutils.flutterToast(
-          msg: 'Events Add Successfully',
-          BackgroundColor: appcolorDrakeMode.StrokeColorDarkMode,
-          textColor: appcolorDrakeMode.mainTextColorDarkMode,
-        ));
+      FirebaseUtils.addeventToFireStore(event , userProvider.currentUser!.id)
+          .then((value) =>  toastutils.flutterToast(///online
+        msg: 'Events Add Successfully',
+        BackgroundColor: appcolorDrakeMode.StrokeColorDarkMode,
+        textColor: appcolorDrakeMode.mainTextColorDarkMode,
+      ));
       ///todo :get data from fire store
-      eventListProvider.getAllEventsFromFireStore();
+      eventListProvider.getAllEventsFromFireStore(userProvider.currentUser!.id);
       Navigator.pop(context);
+      //     .timeout(Duration(seconds: 1),
+      //   onTimeout: () => toastutils.flutterToast(
+      //     msg: 'Events Add Successfully',
+      //     BackgroundColor: appcolorDrakeMode.StrokeColorDarkMode,
+      //     textColor: appcolorDrakeMode.mainTextColorDarkMode,
+      //   ));
+      // ///todo :get data from fire store
+      // eventListProvider.getAllEventsFromFireStore();
+      // Navigator.pop(context);
     }
   }
 }

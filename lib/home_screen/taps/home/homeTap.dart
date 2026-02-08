@@ -1,9 +1,11 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:evently_app/home_screen/opretionScreens/detailedScreen.dart';
 import 'package:evently_app/home_screen/taps/home/widget/TabItem.dart';
 import 'package:evently_app/home_screen/taps/home/widget/eventItem.dart';
 import 'package:evently_app/l10n/app_localizations.dart';
 import 'package:evently_app/model/eventModel.dart';
 import 'package:evently_app/provider/EventListProvider.dart';
+import 'package:evently_app/provider/UserProvider.dart';
 import 'package:evently_app/provider/app_theme_provider.dart';
 import 'package:evently_app/util/appColor.dart';
 import 'package:evently_app/util/appStyle.dart';
@@ -19,22 +21,24 @@ class homeTap extends StatefulWidget {
 }
 
 class _homeTapState extends State<homeTap> {
-late Eventlistprovider eventListProvider;
+  late Eventlistprovider eventListProvider;
+  late Userprovider userProvider;
   @override
   void initState() {
-    WidgetsBinding.instance.addPostFrameCallback((_){
-      eventListProvider.getAllEventsFromFireStore();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      eventListProvider.getAllEventsFromFireStore(userProvider.currentUser!.id);
     });
     // TODO: implement initState
     super.initState();
-
   }
 
   @override
   Widget build(BuildContext context) {
+    final Event event;
     var themeProvider = Provider.of<appThemeProvider>(context);
-     eventListProvider = Provider.of<Eventlistprovider>(context);
-     eventListProvider.getEventList(context);
+    userProvider = Provider.of<Userprovider>(context);
+    eventListProvider = Provider.of<Eventlistprovider>(context);
+    eventListProvider.getEventList(context);
     var size = MediaQuery.of(context).size;
     List<IconData> iconList = [
       Icons.border_all_outlined,
@@ -62,7 +66,7 @@ late Eventlistprovider eventListProvider;
               style: appstyle.regular14DarkGray,
             ),
             Text(
-              'Route Academey',
+              userProvider.currentUser?.name ?? '',
               style: themeProvider.isDark()
                   ? appstyle.mediume20white
                   : appstyle.mediume20white,
@@ -128,13 +132,19 @@ late Eventlistprovider eventListProvider;
                 isScrollable: true,
                 indicatorColor: Colors.transparent,
                 onTap: (index) {
-                  eventListProvider.changeSelectedIndex(index);
+                  eventListProvider.changeSelectedIndex(
+                    index,
+                    userProvider.currentUser!.id,
+                  );
                 },
-                tabs:eventListProvider.getEventList(context).map((eventName) {
+                tabs: eventListProvider.getEventList(context).map((eventName) {
                   return Tabitem(
                     text: eventName,
                     isSelecetd:
-                       eventListProvider.selectedIndex == eventListProvider.getEventList(context).indexOf(eventName),
+                        eventListProvider.selectedIndex ==
+                        eventListProvider
+                            .getEventList(context)
+                            .indexOf(eventName),
                     selected: themeProvider.isDark()
                         ? appcolorDrakeMode.lightBlueColorDarkMode
                         : appcolorLightMode.BackgroundColorLightMode,
@@ -167,7 +177,7 @@ late Eventlistprovider eventListProvider;
           ),
           SizedBox(height: size.height * 0.008),
           Expanded(
-            child:eventListProvider.fillterList.isEmpty
+            child: eventListProvider.fillterList.isEmpty
                 ? Center(
                     child: Text(
                       AppLocalizations.of(context)!.no_event_yet,
@@ -176,21 +186,30 @@ late Eventlistprovider eventListProvider;
                   )
                 : ListView.separated(
                     itemBuilder: (context, index) {
-                      return eventitem(event: eventListProvider.fillterList[index]);
+                      return GestureDetector(
+                        onTap: () {
+                          /// todo: navigate to Event Detailed Screen
+                          Navigator.pushReplacementNamed(
+                            context,
+                            detailedScreen.routName,
+                              //arguments:index
+                          );
+                        },
+                        child: eventitem(
+                          event: eventListProvider.fillterList[index],
+                        ),
+                      );
                     },
 
                     separatorBuilder: (context, index) {
                       return SizedBox(height: size.height * 0.005);
                     },
-                    itemCount:eventListProvider.fillterList.length ,
+                    itemCount: eventListProvider.fillterList.length,
                   ),
           ),
           SizedBox(height: size.height * 0.05),
-
         ],
       ),
     );
   }
-
-
 }
