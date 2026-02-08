@@ -48,5 +48,6 @@
   "holiday" :  "Holiday",
   "eating" :  "Eating",
   "no_event_yet" :  "No Event Yet",
-  "events_add_Successfully": "Events add Successfully"
+  "events_add_Successfully": "Events add Successfully",
+  "event_details": "Event Details"
 }

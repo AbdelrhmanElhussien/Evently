@@ -29,10 +29,10 @@ class Eventlistprovider extends ChangeNotifier {
   }
 
   /// todo : function
-  void getAllEventsFromFireStore() async {
+  void getAllEventsFromFireStore(String uId) async {
     ///todo : get alla events
     QuerySnapshot<Event> querySnapshot =
-        await FirebaseUtils.getEventsCollection().get();
+        await FirebaseUtils.getEventsCollection(uId).get();
     eventList = querySnapshot.docs.map((doc) {
       return doc.data();
     }).toList();
@@ -45,10 +45,12 @@ class Eventlistprovider extends ChangeNotifier {
     notifyListeners();
   }
 
-  void getFillterEventsFromFireStore() async {
+  ///getAllUpdatedEventsFromFireStore
+
+  void getFillterEventsFromFireStore(String uId) async {
     ///List<Event>
     QuerySnapshot<Event> querySnapshot =
-        await FirebaseUtils.getEventsCollection().get();
+        await FirebaseUtils.getEventsCollection(uId).get();
     eventList = querySnapshot.docs.map((doc) {
       return doc.data();
     }).toList();
@@ -61,10 +63,10 @@ class Eventlistprovider extends ChangeNotifier {
   }
 
   /// by fireStore bulid in function flittring
-  void getFillterEventsFromFireStore1() async {
+  void getFillterEventsFromFireStore1(String uId) async {
     ///List<Event>
     QuerySnapshot<Event> querySnapshot =
-        await FirebaseUtils.getEventsCollection()
+        await FirebaseUtils.getEventsCollection(uId)
             .orderBy('event_date')
             .where('event_name', isEqualTo: enevntNamesList[selectedIndex])
             .get();
@@ -75,39 +77,49 @@ class Eventlistprovider extends ChangeNotifier {
     notifyListeners();
   }
 
-  void changeSelectedIndex(int newIndex) {
+  void changeSelectedIndex(int newIndex , String uId) {
     selectedIndex = newIndex;
     selectedIndex == 0
-        ? getAllEventsFromFireStore()
-        : getFillterEventsFromFireStore1();
+        ? getAllEventsFromFireStore(uId)
+        : getFillterEventsFromFireStore1(uId);
   }
 
-  void UpdateIsFav(Event event) {
-    FirebaseUtils.getEventsCollection()
+  void UpdateIsFav(Event event,String uId) {
+    FirebaseUtils.getEventsCollection(uId)
         .doc(event.id)
-        .update({'is_fav': !event.isfav})
-        .timeout(
-          /// one time read offlinew
-          Duration(milliseconds: 500),
-          onTimeout: () {
-            toastutils.flutterToast(
-              msg: 'Events Updated Successfully',
-              BackgroundColor: appcolorDrakeMode.StrokeColorDarkMode,
-              textColor: appcolorDrakeMode.mainTextColorDarkMode,
-            );
-            selectedIndex == 0
-                ? getAllEventsFromFireStore()
-                : getFillterEventsFromFireStore1();
-            getFavEvents();
-
-            /// todo :update delete un favourite
-          },
-        );
+        .update({'is_fav': !event.isfav}).
+    then((value) {
+      toastutils.flutterToast(
+        msg: 'Events Updated Successfully',
+        BackgroundColor: appcolorDrakeMode.StrokeColorDarkMode,
+        textColor: appcolorDrakeMode.mainTextColorDarkMode,
+      );
+      selectedIndex == 0
+          ? getAllEventsFromFireStore( uId)
+          : getFillterEventsFromFireStore1( uId);
+      getFavEvents(uId);
+    },);
+      //   .timeout(/// one time read offlinew
+      // Duration(milliseconds: 500),
+      //     onTimeout: () {
+      //       toastutils.flutterToast(
+      //         msg: 'Events Updated Successfully',
+      //         BackgroundColor: appcolorDrakeMode.StrokeColorDarkMode,
+      //         textColor: appcolorDrakeMode.mainTextColorDarkMode,
+      //       );
+      //       selectedIndex == 0
+      //           ? getAllEventsFromFireStore()
+      //           : getFillterEventsFromFireStore1();
+      //       getFavEvents();
+      //
+      //       /// todo :update delete un favourite
+      //     },
+      //   );
   }
 
-  void getFavEvents() async {
+  void getFavEvents(String uId) async {
     QuerySnapshot<Event> querySnapshot =
-        await FirebaseUtils.getEventsCollection()
+        await FirebaseUtils.getEventsCollection(uId)
             .orderBy('event_date')
             .where('is_fav', isEqualTo: true)
             /// filtter buit in function firebase

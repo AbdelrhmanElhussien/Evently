@@ -13,12 +13,24 @@ class appstyle{
 
   static  TextStyle bold20White = TextStyle(fontSize: 20,
       fontWeight:FontWeight.bold ,
-      color:appcolorDrakeMode.DisableColorDrakeMode
+      color:appcolorDrakeMode.mainTextColorDarkMode
   );
 
   static  TextStyle regular16Gray = TextStyle(fontSize: 16,
       fontWeight:FontWeight.w600 ,
       color:appcolorLightMode.SectextColorLightMode
+  );
+  static  TextStyle regular16white= TextStyle(fontSize: 16,
+      fontWeight:FontWeight.w600 ,
+      color:appcolorLightMode.BackgroundColorLightMode
+  );
+  static  TextStyle regular16lightBlue = TextStyle(fontSize: 18,
+      fontWeight:FontWeight.w600 ,
+      color:appcolorDrakeMode.lightBlueColorDarkMode
+  );
+  static  TextStyle regular16Dark = TextStyle(fontSize: 18,
+      fontWeight:FontWeight.w600 ,
+      color:appcolorLightMode.mainTextColorLightMode
   );
   static  TextStyle regular14Gray = TextStyle(fontSize: 14,
       fontWeight:FontWeight.w600 ,

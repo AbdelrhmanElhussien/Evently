@@ -32,16 +32,17 @@ class appTheme {
 
     textTheme: TextTheme(
       headlineLarge: appstyle.bold20Black,
-
       headlineMedium: appstyle.regular16Gray,
-
       headlineSmall: appstyle.mediume16Black,
       titleSmall: appstyle.regular14light,
       labelLarge: appstyle.bold24blue,
       bodyMedium: appstyle.mediume16Blue,
       bodyLarge: appstyle.mediume14Black,
       labelMedium: appstyle.mediume16Black,
-        bodySmall: appstyle.bold20Black
+        bodySmall: appstyle.bold20Black,
+        labelSmall: appstyle.regular16Dark,
+        displaySmall: appstyle.regular16Gray
+
     ),
   );
   static final ThemeData darkTheme = ThemeData(
@@ -84,7 +85,10 @@ class appTheme {
       ),
       bodyMedium: appstyle.mediume16lightBlue,
       bodyLarge: appstyle.mediume14White,
-      bodySmall: appstyle.bold20White
+      bodySmall: appstyle.bold20White,
+        labelSmall: appstyle.regular16lightBlue,
+        displaySmall: appstyle.regular16white
+
     ),
   );
 }
