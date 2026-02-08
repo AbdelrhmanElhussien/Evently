@@ -151,4 +151,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get events_add_Successfully => 'تم اضافة الحدس بنجاح!!';
+
+  @override
+  String get event_details => 'تفاصيل الحدث';
 }

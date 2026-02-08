@@ -1,5 +1,6 @@
 import 'package:evently_app/l10n/app_localizations.dart';
 import 'package:evently_app/provider/EventListProvider.dart';
+import 'package:evently_app/provider/UserProvider.dart';
 import 'package:evently_app/provider/app_theme_provider.dart';
 import 'package:evently_app/util/appColor.dart';
 import 'package:flutter/material.dart';
@@ -18,18 +19,21 @@ class favoraitTap extends StatefulWidget {
 
 class _favoraitTapState extends State<favoraitTap> {
   late Eventlistprovider eventlistprovider;
+  late Userprovider userProvider;
+
   @override
   void initState() {
     // TODO: implement initState
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      eventlistprovider.getFavEvents();
+      eventlistprovider.getFavEvents(userProvider.currentUser!.id);
     });
   }
 
   @override
   Widget build(BuildContext context) {
     var themeProvider = Provider.of<appThemeProvider>(context);
+    userProvider = Provider.of<Userprovider>(context);
     eventlistprovider = Provider.of<Eventlistprovider>(context);
     var size = MediaQuery.of(context).size;
     return Scaffold(

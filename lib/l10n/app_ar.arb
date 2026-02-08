@@ -48,7 +48,8 @@
   "holiday": "عطلة",
   "eating": "تناول الطعام",
   "no_event_yet" : "لا توجد فعاليات بعد",
-  "events_add_Successfully": "تم اضافة الحدس بنجاح!!"
+  "events_add_Successfully": "تم اضافة الحدس بنجاح!!",
+  "event_details": "تفاصيل الحدث"
 
 
 }

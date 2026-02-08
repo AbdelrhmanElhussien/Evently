@@ -26,4 +26,9 @@ class appAsstes {
   static const String onBordingOneDarkMode = 'assets/images/onBordingIndarkMode.png';
   static const String onBordingTwoDarkMode = 'assets/images/onBordingTwoinDarkMode.png';
   static const String onBordingThreeDarkMode = 'assets/images/onBordingThreeinDarkMode.png';
+  static const String editButtoninLightTheme = 'assets/images/editInLighteImge.png';
+  static const String editButtoninDarkTheme = 'assets/images/editImg.png';
+  static const String deleteButton = 'assets/images/deleteImg.png';
+  static const String calenderImgInLighteTheme = 'assets/images/calenderimg.png';
+  static const String calenderImgInDarkTheme = 'assets/images/calenderInDark.png';
 }
