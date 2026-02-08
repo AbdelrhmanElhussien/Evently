@@ -4,6 +4,7 @@ import 'package:evently_app/home_screen/taps/home/widget/eventItem.dart';
 import 'package:evently_app/l10n/app_localizations.dart';
 import 'package:evently_app/model/eventModel.dart';
 import 'package:evently_app/provider/EventListProvider.dart';
+import 'package:evently_app/provider/UserProvider.dart';
 import 'package:evently_app/provider/app_theme_provider.dart';
 import 'package:evently_app/util/appColor.dart';
 import 'package:evently_app/util/appStyle.dart';
@@ -20,10 +21,11 @@ class homeTap extends StatefulWidget {
 
 class _homeTapState extends State<homeTap> {
 late Eventlistprovider eventListProvider;
+late Userprovider userProvider;
   @override
   void initState() {
     WidgetsBinding.instance.addPostFrameCallback((_){
-      eventListProvider.getAllEventsFromFireStore();
+      eventListProvider.getAllEventsFromFireStore(userProvider.currentUser!.id);
     });
     // TODO: implement initState
     super.initState();
@@ -33,6 +35,7 @@ late Eventlistprovider eventListProvider;
   @override
   Widget build(BuildContext context) {
     var themeProvider = Provider.of<appThemeProvider>(context);
+     userProvider = Provider.of<Userprovider>(context);
      eventListProvider = Provider.of<Eventlistprovider>(context);
      eventListProvider.getEventList(context);
     var size = MediaQuery.of(context).size;
@@ -62,7 +65,7 @@ late Eventlistprovider eventListProvider;
               style: appstyle.regular14DarkGray,
             ),
             Text(
-              'Route Academey',
+              userProvider.currentUser?.name??'',
               style: themeProvider.isDark()
                   ? appstyle.mediume20white
                   : appstyle.mediume20white,
@@ -128,7 +131,7 @@ late Eventlistprovider eventListProvider;
                 isScrollable: true,
                 indicatorColor: Colors.transparent,
                 onTap: (index) {
-                  eventListProvider.changeSelectedIndex(index);
+                  eventListProvider.changeSelectedIndex(index, userProvider.currentUser!.id);
                 },
                 tabs:eventListProvider.getEventList(context).map((eventName) {
                   return Tabitem(

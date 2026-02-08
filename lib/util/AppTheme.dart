@@ -32,9 +32,7 @@ class appTheme {
 
     textTheme: TextTheme(
       headlineLarge: appstyle.bold20Black,
-
       headlineMedium: appstyle.regular16Gray,
-
       headlineSmall: appstyle.mediume16Black,
       titleSmall: appstyle.regular14light,
       labelLarge: appstyle.bold24blue,
