@@ -5,7 +5,7 @@ class Userprovider extends ChangeNotifier{
   /// todo : data
   myUser? currentUser ;
 
- void ubdateUser(myUser newUser){
+ void updateUser(myUser newUser){
     currentUser = newUser;
     notifyListeners();
   }

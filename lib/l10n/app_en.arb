@@ -49,5 +49,7 @@
   "eating" :  "Eating",
   "no_event_yet" :  "No Event Yet",
   "events_add_Successfully": "Events add Successfully",
-  "event_details": "Event Details"
+  "event_details": "Event Details",
+  "edit_event": "Edit Event",
+  "update": "Update"
 }

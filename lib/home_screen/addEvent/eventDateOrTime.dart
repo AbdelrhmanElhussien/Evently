@@ -5,13 +5,13 @@ class eventdateortime extends StatelessWidget {
   Widget iconsDateOrTime;
   String DateOrTimeEvent;
   String chooseDateOrTime;
-  VoidCallback OnTextDateOrTimeFun;
+  VoidCallback? OnTextDateOrTimeFun;
   eventdateortime({
     super.key,
     required this.iconsDateOrTime,
     required this.DateOrTimeEvent,
     required this.chooseDateOrTime,
-    required this.OnTextDateOrTimeFun,
+     this.OnTextDateOrTimeFun,
   });
 
   @override

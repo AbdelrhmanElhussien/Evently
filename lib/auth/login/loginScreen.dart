@@ -1,3 +1,4 @@
+
 import 'package:evently_app/auth/register/forgttenPasswordScreen.dart';
 import 'package:evently_app/auth/register/registerScreen.dart';
 import 'package:evently_app/home_screen/home_screen.dart';
@@ -5,6 +6,7 @@ import 'package:evently_app/home_screen/taps/profile_tap/widget/coustomTxtItem.d
 import 'package:evently_app/home_screen/taps/profile_tap/widget/customeBotton.dart'
     show Customebotton;
 import 'package:evently_app/l10n/app_localizations.dart';
+import 'package:evently_app/model/myUser.dart';
 import 'package:evently_app/provider/EventListProvider.dart';
 import 'package:evently_app/provider/UserProvider.dart';
 import 'package:evently_app/provider/app_theme_provider.dart';
@@ -16,24 +18,31 @@ import 'package:evently_app/util/firebase_utils.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:google_sign_in/google_sign_in.dart';
+
 import 'package:provider/provider.dart';
 
 class loginScreen extends StatefulWidget {
   static const String routeName = 'loginScreen';
   loginScreen({super.key});
 
+
   @override
   State<loginScreen> createState() => _loginScreenState();
 }
 
 class _loginScreenState extends State<loginScreen> {
-  TextEditingController emilaController = TextEditingController();///text: "abdo1@gmail.com"
+  TextEditingController emilaController = TextEditingController();
 
-  TextEditingController passwordController = TextEditingController();///text: "12345678"
+  ///text: "abdo1@gmail.com"
+
+  TextEditingController passwordController = TextEditingController();
+
+  ///text: "12345678"
 
   var _formKey = GlobalKey<FormState>();
   bool isScure = false;
   bool obScureText = true;
+
   @override
   Widget build(BuildContext context) {
     var size = MediaQuery.of(context).size;
@@ -164,7 +173,7 @@ class _loginScreenState extends State<loginScreen> {
                 ),
                 Customebotton(
                   text: AppLocalizations.of(context)!.login,
-                  addEventAction: login,
+                  onPressed: login,
                 ),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.center,
@@ -228,7 +237,7 @@ class _loginScreenState extends State<loginScreen> {
                 GestureDetector(
                   onTap: () {
                     ///todo : google Authentication
-
+                    loginWithGoogle(context);
                   },
                   child: Image.asset(appAsstes.googleAuth),
                 ),
@@ -248,25 +257,35 @@ class _loginScreenState extends State<loginScreen> {
       DialogeUtils.showLoading(context: context, text: 'Loading...');
       try {
         final credential = await FirebaseAuth.instance
-            .signInWithEmailAndPassword( /// todo : sign in
+            .signInWithEmailAndPassword(
+              /// todo : sign in
               email: emilaController.text,
               password: passwordController.text,
             );
+
         ///todo : read from firebaseFireStore
-       var user = await FirebaseUtils.readUserFromFireStore(credential.user?.uid??'');
-       if(user == null){
-         return;
-       }
-       ///todo: added in provider
-        var userProvider = Provider.of<Userprovider>(context,listen: false);
-        userProvider.ubdateUser(user);
-        var eventListPovider = Provider.of<Eventlistprovider>(context,listen: false);
+        var user = await FirebaseUtils.readUserFromFireStore(
+          credential.user?.uid ?? '',
+        );
+        if (user == null) {
+          return;
+        }
+
+        ///todo: added in provider
+        var userProvider = Provider.of<Userprovider>(context, listen: false);
+        userProvider.updateUser(user);
+        var eventListPovider = Provider.of<Eventlistprovider>(
+          context,
+          listen: false,
+        );
         eventListPovider.changeSelectedIndex(0, userProvider.currentUser!.id);
         eventListPovider.getFavEvents(userProvider.currentUser!.id);
+
         /// todo : hide loading
         DialogeUtils.hideLoading(context: context);
+
         ///todo: show massage
-        DialogeUtils.showMasseg(
+        DialogeUtils.showMassage(
           context: context,
           title: 'Login',
           masseage: 'Login Successefully',
@@ -281,16 +300,73 @@ class _loginScreenState extends State<loginScreen> {
           DialogeUtils.hideLoading(context: context);
 
           ///todo: show massage
-          DialogeUtils.showMasseg(
+          DialogeUtils.showMassage(
             context: context,
             masseage: 'The password provided is too weak.',
             negActionName: 'No',
           );
         }
       } catch (e) {
-       DialogeUtils.showMasseg(context: context, masseage: e.toString());
+        DialogeUtils.showMassage(context: context, masseage: e.toString());
       }
     }
   }
 
+  Future<void> loginWithGoogle(BuildContext context) async {
+
+    try {
+      /// todo: very Important  trick
+      final GoogleSignIn signIn =  GoogleSignIn.instance;
+      signIn.initialize(serverClientId:'956931422104-p49vcgd7h7430ki7p09inmdt9secstv6.apps.googleusercontent.com' );
+
+      // Trigger the authentication flow
+      final GoogleSignInAccount? googleUser = await GoogleSignIn.instance.authenticate();
+
+      if (googleUser == null) return; // User cancelled
+
+      // Obtain the auth details from the request
+      final GoogleSignInAuthentication googleAuth =
+          await googleUser.authentication;
+
+      // Create a new credential
+      final credential = GoogleAuthProvider.credential(
+        idToken: googleAuth.idToken,
+      );
+
+      // Once signed in, return the UserCredential
+      final usercredential = await FirebaseAuth.instance.signInWithCredential(
+        credential,
+      );
+      final firebseUser = usercredential.user;
+      if (firebseUser != null) {
+        myUser user = myUser(
+          id: firebseUser.uid,
+          name: firebseUser?.displayName ?? '',
+          email: firebseUser?.email ?? '',
+        );
+        FirebaseUtils.addUserToFireStore(user);
+        var userProvider = Provider.of<Userprovider>(context, listen: false);
+        userProvider.updateUser(user);
+        var appEventProvider = Provider.of<Eventlistprovider>(
+          context,
+          listen: false,
+        );
+        appEventProvider.changeSelectedIndex(0, user.id);
+        DialogeUtils.showMassage(
+          context: context,
+          masseage: "Google Sign In Successfully",
+          posActionName: 'Ok',
+          posFun: () =>
+              Navigator.pushReplacementNamed(context, HomeScreen.RoutName),
+        );
+      }
+    } catch (e) {
+      DialogeUtils.showMassage(
+        context: context,
+        masseage: 'Feild Login With Goolge',
+        posActionName: "ok",
+        posFun: () => Navigator.pop(context),
+      );
+    }
+  }
 }

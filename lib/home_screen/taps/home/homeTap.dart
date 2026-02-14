@@ -23,6 +23,8 @@ class homeTap extends StatefulWidget {
 class _homeTapState extends State<homeTap> {
   late Eventlistprovider eventListProvider;
   late Userprovider userProvider;
+
+
   @override
   void initState() {
     WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -34,11 +36,11 @@ class _homeTapState extends State<homeTap> {
 
   @override
   Widget build(BuildContext context) {
-    final Event event;
     var themeProvider = Provider.of<appThemeProvider>(context);
     userProvider = Provider.of<Userprovider>(context);
     eventListProvider = Provider.of<Eventlistprovider>(context);
     eventListProvider.getEventList(context);
+
     var size = MediaQuery.of(context).size;
     List<IconData> iconList = [
       Icons.border_all_outlined,
@@ -186,13 +188,14 @@ class _homeTapState extends State<homeTap> {
                   )
                 : ListView.separated(
                     itemBuilder: (context, index) {
+                      final Event event = eventListProvider.eventList[index];
                       return GestureDetector(
                         onTap: () {
                           /// todo: navigate to Event Detailed Screen
                           Navigator.pushReplacementNamed(
                             context,
                             detailedScreen.routName,
-                              //arguments:index
+                              arguments:event,
                           );
                         },
                         child: eventitem(

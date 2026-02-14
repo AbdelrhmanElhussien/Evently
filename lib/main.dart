@@ -1,19 +1,17 @@
-import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:evently_app/OnBording_screen/OnBordingScreen.dart';
 import 'package:evently_app/auth/login/loginScreen.dart';
-import 'package:evently_app/auth/login/loginscreenGoogleAuth.dart';
 import 'package:evently_app/auth/register/forgttenPasswordScreen.dart';
 import 'package:evently_app/auth/register/registerScreen.dart';
 import 'package:evently_app/firebase_options.dart';
 import 'package:evently_app/home_screen/addEvent/addEvent.dart';
 import 'package:evently_app/home_screen/home_screen.dart';
+import 'package:evently_app/home_screen/opretionScreens/EditScreen.dart';
 import 'package:evently_app/home_screen/opretionScreens/detailedScreen.dart';
 import 'package:evently_app/l10n/app_localizations.dart';
 import 'package:evently_app/provider/EventListProvider.dart';
 import 'package:evently_app/provider/UserProvider.dart';
 import 'package:evently_app/provider/app_theme_provider.dart';
 import 'package:evently_app/provider/language_provider.dart';
-import 'package:evently_app/services/sharedPref.dart';
 import 'package:evently_app/util/AppTheme.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
@@ -28,7 +26,7 @@ void main()async {
   // await FirebaseFirestore.instance.disableNetwork(); /// todo: access data offline
 
 
-  await sharedpref.init();
+  // await sharedpref.init();
 
   runApp(MultiProvider(
     providers: [
@@ -52,14 +50,14 @@ class MyApp extends StatelessWidget {
         debugShowCheckedModeBanner: false,
         initialRoute:loginScreen.routeName,
         routes: {
-          loginscreen1.routName:(context)=>loginscreen1(),
           HomeScreen.RoutName:(context)=>HomeScreen(),
           loginScreen.routeName:(context)=>loginScreen(),
           registerScreen.routeName:(context)=>registerScreen(),
           forgetPassScreen.routeName:(context)=>forgetPassScreen(),
           addEvent.routeName:(context)=>addEvent(),
           OnboardingScreen.Onboardingscreen:(context)=>OnboardingScreen(),
-          detailedScreen.routName:(context)=>detailedScreen()
+          detailedScreen.routName:(context)=>detailedScreen(),
+          editScreen.routeName:(context)=>editScreen()
   },
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,

@@ -259,7 +259,7 @@ class _addEventState extends State<addEvent> {
                 SizedBox(height: size.height * 0.06),
                 Customebotton(
                     text: AppLocalizations.of(context)!.add_event,
-                    addEventAction:addEventAction ,
+                  onPressed:addEventAction ,
                 ),///addEvent Button
               ],
             ),

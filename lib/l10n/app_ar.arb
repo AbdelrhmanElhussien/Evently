@@ -49,7 +49,9 @@
   "eating": "تناول الطعام",
   "no_event_yet" : "لا توجد فعاليات بعد",
   "events_add_Successfully": "تم اضافة الحدس بنجاح!!",
-  "event_details": "تفاصيل الحدث"
+  "event_details": "تفاصيل الحدث",
+  "edit_event": "تعديل الحدث",
+  "update": "تحديث"
 
 
 }

@@ -41,7 +41,8 @@ class appTheme {
       labelMedium: appstyle.mediume16Black,
         bodySmall: appstyle.bold20Black,
         labelSmall: appstyle.regular16Dark,
-        displaySmall: appstyle.regular16Gray
+        displaySmall: appstyle.regular16Gray,
+        displayMedium: appstyle.regular14Black
 
     ),
   );
@@ -87,7 +88,9 @@ class appTheme {
       bodyLarge: appstyle.mediume14White,
       bodySmall: appstyle.bold20White,
         labelSmall: appstyle.regular16lightBlue,
-        displaySmall: appstyle.regular16white
+        displaySmall: appstyle.regular16white,
+        displayMedium: appstyle.regular14White
+
 
     ),
   );

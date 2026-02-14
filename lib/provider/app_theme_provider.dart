@@ -5,12 +5,10 @@ import 'package:flutter/material.dart';
 
 class appThemeProvider extends ChangeNotifier {
   ///todo: set data
-  ThemeMode appTheme =
-      ThemeMode.values[sharedpref.instance().getData(Appconst.appThemeKey)];
+  ThemeMode appTheme = ThemeMode.light;
 ///index [system , light , dark];
   void changeAppTheme(ThemeMode newThemeData) {
     appTheme = newThemeData;
-    sharedpref.instance().saveDate(Appconst.appThemeKey, newThemeData.index);
     if (appTheme == newThemeData) {
       return;
     }

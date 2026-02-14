@@ -56,6 +56,14 @@ class appstyle{
       fontWeight:FontWeight.w600 ,
       color:appcolorDrakeMode.StrokeColorDarkMode
   );
+  static  TextStyle regular14Black = TextStyle(fontSize: 14,
+      fontWeight:FontWeight.w600 ,
+      color:appcolorLightMode.mainTextColorLightMode
+  );
+  static  TextStyle regular14White = TextStyle(fontSize: 14,
+      fontWeight:FontWeight.w600 ,
+      color:appcolorDrakeMode.mainTextColorDarkMode
+  );
   static  TextStyle mediume16Black = TextStyle(fontSize: 16,
       fontWeight:FontWeight.w700 ,
       color:appcolorLightMode.mainTextColorLightMode

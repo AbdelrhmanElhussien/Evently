@@ -3,6 +3,7 @@ import 'package:evently_app/home_screen/taps/profile_tap/widget/customeBotton.da
 import 'package:evently_app/l10n/app_localizations.dart';
 import 'package:evently_app/provider/app_theme_provider.dart';
 import 'package:evently_app/util/appAssets.dart';
+import 'package:evently_app/util/appColor.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -28,7 +29,7 @@ class forgetPassScreen extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           spacing: size.height * 0.02,
           children: [
-           Image.asset(appAsstes.forgetImg , color: Theme.of(context).cardColor,),
+           Image.asset(appAsstes.forgetImg , color:themeProvider.isDark()?appcolorLightMode.InputsColorLightMode:appcolorDrakeMode.lightBlueColorDarkMode,),
            SizedBox(height: size.height*0.03,),
             Customebotton(text: AppLocalizations.of(context)!.reset_password,),
 

@@ -4,6 +4,7 @@ import 'package:evently_app/model/eventModel.dart';
 import 'package:evently_app/util/appColor.dart';
 import 'package:evently_app/util/firebase_utils.dart';
 import 'package:evently_app/util/toastUtils.dart';
+import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/foundation.dart';
 
@@ -77,44 +78,43 @@ class Eventlistprovider extends ChangeNotifier {
     notifyListeners();
   }
 
-  void changeSelectedIndex(int newIndex , String uId) {
+  void changeSelectedIndex(int newIndex, String uId) {
     selectedIndex = newIndex;
     selectedIndex == 0
         ? getAllEventsFromFireStore(uId)
         : getFillterEventsFromFireStore1(uId);
   }
 
-  void UpdateIsFav(Event event,String uId) {
-    FirebaseUtils.getEventsCollection(uId)
-        .doc(event.id)
-        .update({'is_fav': !event.isfav}).
-    then((value) {
+  void UpdateIsFav(Event event, String uId) {
+    FirebaseUtils.getEventsCollection(
+      uId,
+    ).doc(event.id).update({'is_fav': !event.isfav}).then((value) {
       toastutils.flutterToast(
         msg: 'Events Updated Successfully',
         BackgroundColor: appcolorDrakeMode.StrokeColorDarkMode,
         textColor: appcolorDrakeMode.mainTextColorDarkMode,
       );
       selectedIndex == 0
-          ? getAllEventsFromFireStore( uId)
-          : getFillterEventsFromFireStore1( uId);
+          ? getAllEventsFromFireStore(uId)
+          : getFillterEventsFromFireStore1(uId);
       getFavEvents(uId);
-    },);
-      //   .timeout(/// one time read offlinew
-      // Duration(milliseconds: 500),
-      //     onTimeout: () {
-      //       toastutils.flutterToast(
-      //         msg: 'Events Updated Successfully',
-      //         BackgroundColor: appcolorDrakeMode.StrokeColorDarkMode,
-      //         textColor: appcolorDrakeMode.mainTextColorDarkMode,
-      //       );
-      //       selectedIndex == 0
-      //           ? getAllEventsFromFireStore()
-      //           : getFillterEventsFromFireStore1();
-      //       getFavEvents();
-      //
-      //       /// todo :update delete un favourite
-      //     },
-      //   );
+    });
+    //   .timeout(/// one time read offlinew
+    // Duration(milliseconds: 500),
+    //     onTimeout: () {
+    //       toastutils.flutterToast(
+    //         msg: 'Events Updated Successfully',
+    //         BackgroundColor: appcolorDrakeMode.StrokeColorDarkMode,
+    //         textColor: appcolorDrakeMode.mainTextColorDarkMode,
+    //       );
+    //       selectedIndex == 0
+    //           ? getAllEventsFromFireStore()
+    //           : getFillterEventsFromFireStore1();
+    //       getFavEvents();
+    //
+    //       /// todo :update delete un favourite
+    //     },
+    //   );
   }
 
   void getFavEvents(String uId) async {
@@ -128,5 +128,34 @@ class Eventlistprovider extends ChangeNotifier {
       return doc.data();
     }).toList();
     notifyListeners();
+  }
+
+  Future<void> updateEvent(Event event, String userId) async {
+    var collection = FirebaseUtils.getEventsCollection(userId);
+
+    ///collection
+    await collection
+        .doc(event.id)
+        .update(event.toFireStore())
+        .then(
+          (value) => selectedIndex == 0
+              ? getAllEventsFromFireStore(userId)
+              : getFillterEventsFromFireStore1(userId),
+        )
+        .catchError((error) {
+          print('Update failed: $error');
+        });
+  }
+
+  Future<void> deleteEvent(String eventId, String uId) async {
+    var collection = await FirebaseUtils.getEventsCollection(uId);
+    await collection
+        .doc(eventId)
+        .delete()
+        .then(
+          (value) => selectedIndex == 0
+              ? getAllEventsFromFireStore(uId)
+              : getFillterEventsFromFireStore1(uId),
+        );
   }
 }

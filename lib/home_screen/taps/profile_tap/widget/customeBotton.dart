@@ -3,14 +3,14 @@ import 'package:flutter/material.dart';
 
 class Customebotton extends StatelessWidget {
   String text;
-  VoidCallback? addEventAction;
-   Customebotton({super.key , required this.text,this.addEventAction });
+  VoidCallback? onPressed;
+   Customebotton({super.key , required this.text,this.onPressed });
 
   @override
   Widget build(BuildContext context) {
     var size = MediaQuery.of(context).size;
     return ElevatedButton(
-        onPressed: addEventAction,
+        onPressed: onPressed,
       style: ElevatedButton.styleFrom(
         backgroundColor:Theme.of(context).canvasColor,
         padding: EdgeInsets.symmetric(vertical:size.height*0.008 ),

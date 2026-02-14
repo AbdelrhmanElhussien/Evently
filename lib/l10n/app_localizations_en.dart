@@ -154,4 +154,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get event_details => 'Event Details';
+
+  @override
+  String get edit_event => 'Edit Event';
+
+  @override
+  String get update => 'Update';
 }

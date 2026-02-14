@@ -34,14 +34,14 @@ class DialogeUtils {
     return Navigator.pop(context);
   }
 
-  static showMasseg({
+  static showMassage({
     required BuildContext context,
     required String masseage,
-    String? title = '',
+    String? title ,
     String? posActionName,
-    // VoidCallback? posFun,
+     VoidCallback? posFun,
     String? negActionName,
-    // VoidCallback? negFun,
+    VoidCallback? negFun,
   }) {
     List<Widget> actoinsList = [];
     if (posActionName != null) {

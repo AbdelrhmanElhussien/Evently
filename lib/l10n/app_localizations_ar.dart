@@ -154,4 +154,10 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get event_details => 'تفاصيل الحدث';
+
+  @override
+  String get edit_event => 'تعديل الحدث';
+
+  @override
+  String get update => 'تحديث';
 }

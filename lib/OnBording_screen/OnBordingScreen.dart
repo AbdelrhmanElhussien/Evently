@@ -6,6 +6,8 @@ import 'package:evently_app/util/appColor.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+
+
 class OnboardingScreen extends StatefulWidget {
   static const String Onboardingscreen = 'OnboardingScreen';
   const OnboardingScreen({Key? key}) : super(key: key);
@@ -114,6 +116,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                         curve: Curves.easeInOut,
                       );
                     } else {
+
                       _navigateToHome();
                     }
                   },
@@ -200,6 +203,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       ),
     );
   }
+
 
   void _navigateToHome() {
     // Navigate to your home screen
